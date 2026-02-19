@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>पर्सनल हेल्पर और पर्सनल डिलीवरी</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f6f7;
+}
+header {
+    background:#1abc9c;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+nav {
+    background:#16a085;
+    padding:10px;
+    text-align:center;
+}
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+section {
+    padding:20px;
+}
+.box {
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:12px;
+    box-shadow:0 0 10px #ccc;
+}
+input, select, textarea {
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button {
+    background:#1abc9c;
+    color:white;
+    padding:12px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover {
+    background:#148f77;
+}
+footer {
+    background:#16a085;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+
+/* WhatsApp Button */
+.whatsapp {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    color:white;
+    padding:15px 20px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>पर्सनल हेल्पर और पर्सनल डिलीवरी</h1>
+<p>आपका भरोसेमंद निजी सहायक और डिलीवरी सेवा</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#order">Order</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="box">
+<h2>Welcome</h2>
+<p>
+हम आपके लिए सामान, दवाई, खाना, फाइल और अन्य जरूरी चीजें घर तक पहुंचाते हैं।
+</p>
+</section>
+
+<section id="services" class="box">
+<h2>Our Services</h2>
+<ul>
+<li>घर का सामान डिलीवरी</li>
+<li>मेडिकल और दवाई डिलीवरी</li>
+<li>पर्सनल हेल्पर सर्विस</li>
+<li>ऑफिस फाइल / पार्सल</li>
+<li>बुजुर्गों की सहायता</li>
+</ul>
+</section>
+
+<section id="order" class="box">
+<h2>Online Order Form</h2>
+
+<form onsubmit="sendWhatsApp(); return false;">
+
+<label>पूरा नाम:</label>
+<input type="text" id="name" required>
+
+<label>मोबाइल नंबर:</label>
+<input type="number" id="phone" required>
+
+<label>सेवा चुनें:</label>
+<select id="service">
+<option>डिलीवरी</option>
+<option>पर्सनल हेल्पर</option>
+<option>मेडिकल डिलीवरी</option>
+</select>
+
+<label>पिकअप एड्रेस:</label>
+<textarea id="pickup"></textarea>
+
+<label>ड्रॉप एड्रेस:</label>
+<textarea id="drop"></textarea>
+
+<button type="submit">Send Order</button>
+
+</form>
+</section>
+
+<section id="about" class="box">
+<h2>About Us</h2>
+<p>
+पर्सनल हेल्पर और पर्सनल डिलीवरी एक भरोसेमंद सेवा है।
+हमारा लक्ष्य लोगों की रोजमर्रा की जिंदगी को आसान बनाना है।
+</p>
+</section>
+
+<section id="contact" class="box">
+<h2>Contact Us</h2>
+<p>📞 Phone: 9992987878</p>
+<p>📧 Email: aryanyara78@gmail.com</p>
+</section>
+
+<footer>
+<p>© 2026 पर्सनल हेल्पर और पर्सनल डिलीवरी</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/919992987878" target="_blank">
+WhatsApp Order
+</a>
+
+<script>
+function sendWhatsApp(){
+    var name = document.getElementById("name").value;
+    var phone = document.getElementById("phone").value;
+    var service = document.getElementById("service").value;
+    var pickup = document.getElementById("pickup").value;
+    var drop = document.getElementById("drop").value;
+
+    var message = 
+    "New Order:%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Service: " + service + "%0A" +
+    "Pickup: " + pickup + "%0A" +
+    "Drop: " + drop;
+
+    window.open("https://wa.me/919992987878?text=" + message, "_blank");
+}
+</script>
+
+</body>
+</html>
